@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { ExternalLink } from "lucide-react"
 import Image from "next/image"
+import { SLEEPER_LEAGUE_URL } from "@/lib/sleeper"
 
 export function Footer() {
   return (
@@ -13,14 +14,14 @@ export function Footer() {
               <span className="font-bold text-xl">Major League Fantasy Football</span>
             </div>
             <p className="text-gray-300 mb-4">
-              The premier fantasy football league featuring 10 competitive teams and over a decade of history.
+              The premier fantasy football league featuring 10 competitive teams and history going back to 1994.
             </p>
             <Link
-              href="https://mlffatl.football.cbssports.com/"
+              href={SLEEPER_LEAGUE_URL}
               target="_blank"
               className="inline-flex items-center text-green-400 hover:text-green-300 transition-colors"
             >
-              Visit CBS Sports Site
+              Visit Sleeper League
               <ExternalLink className="w-4 h-4 ml-1" />
             </Link>
           </div>
@@ -28,6 +29,11 @@ export function Footer() {
           <div>
             <h3 className="font-semibold text-lg mb-4">Quick Links</h3>
             <ul className="space-y-2">
+              <li>
+                <Link href="/standings" className="text-gray-300 hover:text-white transition-colors">
+                  Standings
+                </Link>
+              </li>
               <li>
                 <Link href="/news" className="text-gray-300 hover:text-white transition-colors">
                   Latest News
@@ -60,8 +66,8 @@ export function Footer() {
             <h3 className="font-semibold text-lg mb-4">League Info</h3>
             <ul className="space-y-2 text-gray-300">
               <li>10 Team League</li>
-              <li>PPR Scoring</li>
-              <li>Snake Draft</li>
+              <li>Non-PPR Scoring</li>
+              <li>Auction Draft</li>
               <li>Weekly Matchups</li>
             </ul>
           </div>

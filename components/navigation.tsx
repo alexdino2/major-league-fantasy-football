@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
 import { Menu } from "lucide-react"
 import Image from "next/image"
+import { SLEEPER_LEAGUE_URL } from "@/lib/sleeper"
 
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
 
   const navItems = [
     { href: "/", label: "Home" },
+    { href: "/standings", label: "Standings" },
     { href: "/news", label: "News" },
     { href: "/history", label: "History" },
     { href: "/media", label: "Media" },
@@ -29,7 +31,7 @@ export function Navigation() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex space-x-4 lg:space-x-8">
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -40,8 +42,8 @@ export function Navigation() {
               </Link>
             ))}
             <Button asChild variant="outline" size="sm">
-              <Link href="https://mlffatl.football.cbssports.com/" target="_blank">
-                CBS Sports
+              <Link href={SLEEPER_LEAGUE_URL} target="_blank">
+                Sleeper
               </Link>
             </Button>
           </div>
@@ -66,8 +68,8 @@ export function Navigation() {
                   </Link>
                 ))}
                 <Button asChild variant="outline" className="mx-3">
-                  <Link href="https://mlffatl.football.cbssports.com/" target="_blank">
-                    CBS Sports Site
+                  <Link href={SLEEPER_LEAGUE_URL} target="_blank">
+                    Sleeper
                   </Link>
                 </Button>
               </div>
